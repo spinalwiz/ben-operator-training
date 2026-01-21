@@ -1,0 +1,29 @@
+{
+  "current_phase": "setup",
+  "current_module": null,
+  "current_section": null,
+
+  "modules": {},
+
+  "projects": [],
+
+  "portfolio_pieces": 0,
+
+  "total_time_logged_minutes": 0,
+
+  "streak": {
+    "current_days": 0,
+    "longest_days": 0,
+    "last_activity": null
+  },
+
+  "milestones": {
+    "init_complete": null,
+    "first_quiz_passed": null,
+    "first_module_created": null,
+    "first_project_completed": null,
+    "first_portfolio_piece": null,
+    "first_application_sent": null,
+    "first_interview": null
+  }
+}
