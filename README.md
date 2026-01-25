@@ -8,19 +8,27 @@ Operators are the bridge between business needs and AI capabilities. You don't n
 
 **Target industries:** Legal, healthcare, finance, professional services, education, non-profit — knowledge-work heavy sectors that need technology solutions but aren't competing with developers in tech.
 
-## Prerequisites
+## What You'll Need
 
-Before you begin, you'll need:
+**A Claude subscription** — Claude Code requires a paid Claude Pro, Team, or Enterprise subscription. [Subscribe here](https://claude.ai/upgrade) if you don't have one yet.
+
+## Getting Set Up
+
+The setup involves installing a few tools on your computer. If any of this feels unfamiliar, that's completely normal — copy this entire README and paste it into [Claude](https://claude.ai) with "Can you help me get set up?" and Claude will walk you through each step.
+
+Here's what you'll need to install:
 
 1. **A GitHub account** — [Create one here](https://github.com/join) if you don't have one
-2. **Git installed** — [Download for Windows](https://git-scm.com/download/windows) | [Download for Mac](https://git-scm.com/download/mac)
-3. **VS Code installed** — [Download here](https://code.visualstudio.com/)
-4. **Node.js installed** — [Download LTS version](https://nodejs.org/)
-5. **Claude Code installed** — Run `npm install -g @anthropic-ai/claude-code` in your terminal
+2. **Git** — [Download for Windows](https://git-scm.com/download/windows) | [Download for Mac](https://git-scm.com/download/mac)
+3. **VS Code** (a text editor) — [Download here](https://code.visualstudio.com/)
+4. **Node.js** (lets you run Claude Code) — [Download LTS version](https://nodejs.org/)
+5. **Claude Code** — After installing Node.js, open a terminal and run: `npm install -g @anthropic-ai/claude-code`
 
-## Getting Started
+Don't worry if you don't know what all of these are yet — you'll learn as you go.
 
-### 1. Clone this repository
+## Once You're Set Up
+
+### 1. Clone this repository (download the training files)
 
 Open a terminal and run:
 
