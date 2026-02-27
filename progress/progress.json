@@ -21,9 +21,9 @@
     "init_complete": null,
     "first_quiz_passed": null,
     "first_module_created": null,
+    "course_dashboard_deployed": null,
     "first_project_completed": null,
     "first_portfolio_piece": null,
-    "first_application_sent": null,
-    "first_interview": null
+    "first_contribution_delivered": null
   }
 }

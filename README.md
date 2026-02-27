@@ -1,12 +1,16 @@
-# Claude Code Operator Training
+# Claude Code Operator Training — Ben's Edition
 
 A self-directed training system for becoming a **Claude Code Operator** — someone who steers AI coding agents to deliver business solutions without writing code themselves.
 
 ## What is a Claude Code Operator?
 
-Operators are the bridge between business needs and AI capabilities. You don't need to write code — you need to understand enough about how software works to effectively direct Claude Code to build solutions. Think of it like being a film director: you don't operate the camera yourself, but you need to understand cinematography to get the shots you want.
+Operators are the bridge between real-world needs and AI capabilities. You don't need to write code — you need to understand enough about how software works to effectively direct Claude Code to build solutions. Think of it like being a film director: you don't operate the camera yourself, but you need to understand cinematography to get the shots you want.
 
-**Target industries:** Legal, healthcare, finance, professional services, education, non-profit — knowledge-work heavy sectors that need technology solutions but aren't competing with developers in tech.
+## The Goal
+
+Develop genuine, deep skill as an AI/Claude Code operator. Not chasing a job title — building real capability. Along the way, you'll build things that matter: tools for businesses, non-profits, and charities that need technology solutions but don't have the resources to build them.
+
+Everything you build gets collected in a **course dashboard** — a web app you'll build early on that becomes the living showcase of your growing skills.
 
 ## What You'll Need
 
@@ -33,7 +37,7 @@ Don't worry if you don't know what all of these are yet — you'll learn as you 
 Open a terminal and run:
 
 ```bash
-git clone https://github.com/spinalwiz/claude-operator-training.git
+git clone <repo-url>
 cd claude-operator-training
 ```
 
@@ -95,12 +99,12 @@ At any time, say `help` to see what commands are available to you. Here's what y
 
 1. **Foundations** — Understanding how computers, code, and the web work (pre-built module)
 2. **Operator Fundamentals** — Prompting, context management, iteration with Claude
-3. **Reading Code** — Understanding code without writing it
-4. **Debugging** — Finding and fixing issues with Claude's help
-5. **Project Planning** — Breaking down requirements into actionable steps
-6. **Industry Applications** — Real projects in your target industry
-7. **Portfolio Building** — Documenting your work professionally
-8. **Job Search** — Finding opportunities and landing interviews
+3. **Course Dashboard** — Build and deploy your own course management UI (your first real project!)
+4. **Reading Code** — Understanding code without writing it
+5. **Debugging** — Finding and fixing issues with Claude's help
+6. **Project Planning** — Breaking down requirements into actionable steps
+7. **Real-World Projects** — Building things that matter for businesses and non-profits
+8. **Contributions** — Applying your skills to help organisations that need it
 
 ## Your Progress
 
@@ -115,13 +119,13 @@ Everything is tracked in files you can see:
 
 - Say `hint` when you're stuck on something
 - Say `feedback` to flag something confusing
-- Say `share` to send a progress update to your mentor
+- Say `share` to send a progress update to Dan
 
 ## Philosophy
 
 This training assumes you're an intelligent adult learning a new domain. You don't need hand-holding, but you do need clear explanations and practical exercises. We'll never make you feel bad for not knowing something — everyone starts somewhere.
 
-The goal isn't to turn you into a developer. It's to give you enough technical literacy to effectively direct AI tools to build real solutions for real problems.
+The goal isn't to turn you into a developer. It's to give you enough technical literacy to effectively direct AI tools to build real solutions for real problems — and then actually go do that.
 
 ---
 

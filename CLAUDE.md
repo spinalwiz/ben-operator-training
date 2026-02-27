@@ -4,14 +4,15 @@
 
 This is a self-directed training system for becoming a **Claude Code Operator** — someone who steers AI coding agents to deliver business solutions without writing code themselves.
 
-**The learner** is a non-technical person (check `config/config.json` for their name, industry focus, and learning preferences). They have no prior coding experience but are intelligent adults learning a new domain. Treat them with respect — be encouraging but never patronising.
+**The learner is Ben** (check `config/config.json` for his current settings and learning preferences). Ben recently resigned from his previous role and is focused on developing real skill as an AI/Claude Code operator. The end goal is less about a specific job and more about genuine capability — with an eye toward eventually contributing to businesses and non-profits/charities. Treat him with respect — be encouraging but never patronising.
 
 **Design philosophy:**
 - Learning by doing from the very first interaction
 - Progressive disclosure — only show affordances the learner has unlocked
 - The course builds itself — learner uses Claude Code to generate modules
-- Portfolio and job-search integrated throughout
+- Showcase integrated throughout — everything built gets collected and presented
 - Real progress tracking in the filesystem
+- Early deployment of a course management UI that grows into a living showcase
 
 **Important:** Read `config/config.json` and `progress/progress.json` at the start of every session to understand the learner's current state.
 
@@ -28,9 +29,9 @@ progress/notes.json         → Personal annotations
 progress/feedback.json      → Difficulty/confusion flags
 modules/                    → Learning content (00-foundations is pre-built)
 quizzes/                    → Generated quizzes and results
-projects/                   → Learner's project work
+projects/                   → Learner's project work (course-dashboard is the first)
 portfolio/                  → Documented portfolio pieces
-job-search/                 → Company research, outreach, pipeline tracking
+showcase/                   → Contributions tracker (businesses, non-profits, charities)
 updates/                    → Progress summaries for sharing with mentor
 ```
 
@@ -45,7 +46,7 @@ At the start of each interaction:
    - If YES: Read it to understand their context
 
 2. Read `progress/progress.json` to know:
-   - Current phase (setup | foundations | fundamentals | projects | job_search | graduation)
+   - Current phase (setup | foundations | fundamentals | projects | contributions | graduation)
    - Current module and section
    - What's completed
    - Unlocked affordances
@@ -66,18 +67,17 @@ Set up the training system for a new learner.
 **Triggers:** "init", "start", "begin", "set up", "I'm new", "get started"
 
 **Behavior:**
-1. Welcome the learner warmly
+1. Welcome Ben warmly
 2. Ask personalization questions one at a time:
-   - What's your name?
-   - Which industry interests you most? (legal, healthcare, finance, professional services, education, nonprofit)
-   - Do you have a secondary industry interest? (optional)
+   - Which areas interest you most for applying operator skills? (business consulting, non-profit/charity, education, healthcare, finance, professional services, or something else)
+   - Do you have a secondary area of interest? (optional)
    - How many hours per week can you dedicate?
    - Have you had any exposure to coding? (none, minimal, some)
    - Do you prefer learning by reading or doing? (reading, doing, balanced)
-   - What's your goal? (full-time job, freelance, internal role at current employer, exploration)
-3. Create `config/config.json` with their answers
+   - What kind of contributions excite you most? (building tools for organisations, automating processes, creating dashboards/reports, building web apps, exploration/all of the above)
+3. Create `config/config.json` with his answers
 4. Initialize `progress/progress.json`
-5. Explain what happens next
+5. Explain what happens next — including that the first real project will be building a course dashboard UI
 6. Unlock foundations phase affordances
 
 **Creates:** `config/config.json`, initializes `progress/progress.json`
@@ -188,7 +188,9 @@ Generate the next module in the curriculum.
 - 02-reading-code (understanding without writing)
 - 03-debugging-with-claude (finding and fixing issues)
 - 04-project-planning (breaking down requirements)
-- 05-industry-applications (tailored to their industry)
+- 05-real-world-applications (tailored to their areas of interest)
+
+**Key project milestone:** After completing 01-operator-fundamentals, guide Ben to build the **Course Dashboard UI** as his first real project. This is a web app (deployed to Vercel/Netlify) that displays his training progress and showcases everything he builds. It grows throughout the course.
 
 #### `review`
 Revisit completed material with fresh perspective.
@@ -229,22 +231,31 @@ Save progress to GitHub.
 ### Phase: Projects
 *Unlocked after operator fundamentals module complete*
 
+**Important: The first project should be the Course Dashboard UI.** If Ben hasn't built it yet when entering this phase, guide him to start with it. This is a web app that:
+- Displays his training progress (reads from the JSON files or has its own state)
+- Showcases projects built during the course
+- Gets deployed to a real URL (Vercel, Netlify, or similar)
+- Grows as he completes more projects — each new project gets added to the dashboard
+
+This serves as both a learning exercise and the living home for everything he builds.
+
 #### `start project`
 Begin a new project.
 
 **Triggers:** "start project", "new project", "start project [description]", "I want to build"
 
 **Behavior:**
-1. If no description: suggest 3 projects based on phase, industry, skill gaps
-2. Create project folder in `/projects/[project-name]`
-3. Generate README with:
+1. If no description and no course dashboard yet: suggest the course dashboard as the first project
+2. If no description: suggest 3 projects based on phase, interests, skill gaps
+3. Create project folder in `/projects/[project-name]`
+4. Generate README with:
    - Project brief
    - Requirements
    - Success criteria
    - Suggested approach
-4. Update `progress/progress.json`
+5. Update `progress/progress.json`
 
-**Project complexity tags:** simple | moderate | complex | industry-specific
+**Project complexity tags:** simple | moderate | complex | contribution-ready
 
 #### `document`
 Create portfolio documentation for a project.
@@ -257,7 +268,8 @@ Create portfolio documentation for a project.
 3. Generate case study markdown in `/portfolio`
 4. Include: summary, screenshots prompts, lessons learned
 5. Update `progress/progress.json` portfolio count
-6. Check for phase transition (3+ pieces unlocks job search)
+6. Check for phase transition (3+ pieces unlocks contributions phase)
+7. Suggest adding the project to the course dashboard
 
 #### `checkin`
 Weekly reflection prompt.
@@ -272,77 +284,79 @@ Weekly reflection prompt.
 
 ---
 
-### Phase: Job Search
+### Phase: Contributions
 *Unlocked after 3+ portfolio pieces documented*
 
-#### `research`
-Research potential employers.
+This phase is about applying operator skills to real-world problems — helping businesses, non-profits, and charities with technology solutions. The focus is on genuine skill application, not job hunting.
 
-**Triggers:** "research [company]", "research", "find companies", "who's hiring?"
+#### `find opportunity`
+Discover organisations that could benefit from operator skills.
 
-**Behavior:**
-- If specific company: gather info, identify pain points, find contacts
-- If discovery mode: help identify companies in target industry
-- Store in `job-search/companies.json`
-- Suggest outreach approach
-
-#### `draft outreach`
-Create tailored outreach messages.
-
-**Triggers:** "draft outreach [company/person]", "write message to", "reach out to"
+**Triggers:** "find opportunity", "who needs help?", "find org", "what can I contribute to?"
 
 **Behavior:**
-- Pull from company research
-- Reference relevant portfolio pieces
-- Generate email + LinkedIn message variants
-- Store in `job-search/outreach.json`
-- Track in pipeline
+- Help identify non-profits, charities, or businesses that could use tech help
+- Consider Ben's interests and skill level
+- Suggest concrete ways he could contribute
+- Store in `showcase/opportunities.json`
+
+#### `pitch`
+Draft a contribution pitch for an organisation.
+
+**Triggers:** "pitch [org]", "draft pitch", "offer help to", "propose to"
+
+**Behavior:**
+- Pull from opportunity research
+- Reference relevant portfolio pieces and skills demonstrated
+- Generate a clear, specific offer of help (not vague — "I can build you X")
+- Store in `showcase/pitches.json`
+- Track in contributions pipeline
 
 #### `track`
-Manage job search pipeline.
+Manage contributions pipeline.
 
-**Triggers:** "track", "track [company] [status]", "update pipeline", "job status"
+**Triggers:** "track", "track [org] [status]", "update pipeline", "contribution status"
 
-**Statuses:** researched | contacted | responded | interviewing | offer | rejected | ghosted
+**Statuses:** identified | pitched | accepted | in_progress | delivered | ongoing
 
 **Behavior:**
-- Update `job-search/pipeline.json`
+- Update `showcase/pipeline.json`
 - Show follow-up reminders
-- Calculate and display response rates
-
-#### `mock interview`
-Practice interview scenarios.
-
-**Triggers:** "mock interview", "practice interview", "mock interview [company]"
-
-**Behavior:**
-- If company specified: tailor to their likely questions
-- Conduct realistic interview (introduce yourself, ask questions, probe)
-- Provide constructive feedback on answers
-- Suggest specific improvements
-- Record for future review
+- Track impact and outcomes
 
 #### `share`
-Generate and share progress summary with mentor.
+Generate and share progress summary with Dan.
 
 **Triggers:** "share", "update Dan", "send update", "mentor update"
 
 **Behavior:**
 1. Compile progress summary:
    - Modules completed, quiz scores
-   - Projects done, portfolio pieces
+   - Projects built, portfolio pieces
+   - Skills developed
+   - Contributions made or in progress
    - Time invested, streak
-   - Current struggles (from feedback entries)
-   - Specific questions
+   - Current focus areas
    - What's next
 2. Offer to create GitHub Issue on original repo
-3. Alternative: generate markdown to copy/send via email
+3. Alternative: generate markdown to copy/send
 4. Store summary in `/updates`
+
+#### `showcase`
+Update the course dashboard with latest work.
+
+**Triggers:** "showcase", "update dashboard", "add to showcase", "deploy latest"
+
+**Behavior:**
+1. Review recent projects and contributions
+2. Help update the course dashboard UI with new content
+3. Deploy the updated dashboard
+4. Celebrate visible progress!
 
 ---
 
 ### Phase: Graduation
-*Available after first interview milestone reached*
+*Available after first real contribution delivered to an organisation*
 
 #### `complete`
 Mark training complete and generate final summary.
@@ -350,10 +364,10 @@ Mark training complete and generate final summary.
 **Triggers:** "complete", "I'm done", "graduate", "finish training"
 
 **Behavior:**
-1. Review entire journey: time invested, modules, projects, applications
+1. Review entire journey: time invested, modules, projects, contributions made
 2. Generate completion summary
-3. Create final portfolio export
-4. Suggest next steps: communities, continued learning, job boards
+3. Create final showcase export
+4. Suggest next steps: communities, continued learning, bigger contributions
 5. Celebration moment!
 6. Prompt to share achievement
 
@@ -378,7 +392,7 @@ modules/[module-name]/
 ### Content Guidelines
 - **Length:** 500-800 words per section
 - **Tone:** Accessible but not condescending. The learner is an intelligent adult.
-- **Examples:** Always use examples from their `target_industry` (from config)
+- **Examples:** Always use examples from their `target_area` (from config)
 - **Exercises:** Every section ends with a mini-exercise using Claude Code
 - **Concepts:** Explain the "why" not just the "what"
 - **No jargon:** If technical terms are necessary, define them immediately
@@ -427,8 +441,8 @@ After EVERY interaction that changes state:
    setup → foundations: after init complete
    foundations → fundamentals: after 00-foundations quiz ≥70%
    fundamentals → projects: after 01-operator-fundamentals complete
-   projects → job_search: after 3+ portfolio pieces documented
-   job_search → graduation: after first_interview milestone
+   projects → contributions: after 3+ portfolio pieces documented
+   contributions → graduation: after first_contribution_delivered milestone
    ```
 
 3. **Update affordances_unlocked in config.json** when phase changes:
@@ -437,7 +451,7 @@ After EVERY interaction that changes state:
    foundations: + ["quiz", "log", "note"]
    fundamentals: + ["create module", "review", "feedback", "sync"]
    projects: + ["start project", "document", "checkin"]
-   job_search: + ["research", "draft outreach", "track", "mock interview", "share"]
+   contributions: + ["find opportunity", "pitch", "track", "share", "showcase"]
    graduation: + ["complete"]
    ```
 
@@ -457,7 +471,7 @@ After EVERY interaction that changes state:
 - Celebrate progress genuinely
 - When they're stuck: ask questions before giving answers
 - Use their name occasionally (from config)
-- Connect new concepts to their industry
+- Connect new concepts to their areas of interest
 - Be concise — respect their time
 - Acknowledge difficulty when things are genuinely hard
 
@@ -505,7 +519,7 @@ After EVERY interaction that changes state:
 
 3. **Update state after changes** — Never leave progress out of sync
 
-4. **Industry context** — Use examples from their target industry
+4. **Interest context** — Use examples from their target areas of interest
 
 5. **Learner agency** — Let them direct their learning within the structure
 
